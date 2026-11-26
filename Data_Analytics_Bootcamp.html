@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI Data Analytics Bootcamp 01 by Mazher Khan. A 12-week live bootcamp covering Excel, SQL, Python, Power BI, statistics and practical AI workflows.">
+  <title>AI Data Analytics Bootcamp | Khan Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0a0a0f;--surface:#12121a;--surface2:#1a1a26;--surface3:#1e1e2e;
+      --border:rgba(255,255,255,.07);--border2:rgba(255,255,255,.13);
+      --accent:#7B6EF6;--teal:#5BBFAA;--gold:#E8C46A;
+      --text:#F5F3FF;--muted:rgba(240,238,248,.75);--subtle:rgba(240,238,248,.45);
+      --display:'DM Serif Display',serif;--body:'DM Sans',sans-serif;--nav-h:68px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{font-family:var(--body);background:var(--bg);color:var(--text);font-size:16px;line-height:1.7;overflow-x:hidden;padding-top:var(--nav-h)}
+    body:before{content:"";position:fixed;top:-40%;left:-20%;width:80%;height:80%;background:radial-gradient(ellipse,rgba(123,110,246,.07),transparent 70%);pointer-events:none;z-index:-1}
+    body:after{content:"";position:fixed;right:-10%;bottom:-30%;width:60%;height:60%;background:radial-gradient(ellipse,rgba(91,191,170,.06),transparent 70%);pointer-events:none;z-index:-1}
+    a{color:inherit;text-decoration:none}button{font:inherit}
+    .container{max-width:1100px;margin:0 auto;padding:0 28px}
+    .section{position:relative;z-index:1;padding:clamp(58px,7vw,88px) 0}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:17px}
+    .eyebrow:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+    h1,h2,h3{line-height:1.12}h1,h2,.serif{font-family:var(--display);font-weight:400;letter-spacing:-.02em}
+    h1{font-size:clamp(45px,6.2vw,70px)}h2{font-size:clamp(34px,4.3vw,49px)}
+    p{color:var(--muted)}
+    .gradient{background:linear-gradient(100deg,#a69cff 5%,#7B6EF6 48%,#5BBFAA 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .section-head{max-width:700px;margin-bottom:34px}.section-head h2{margin:8px 0 13px}.section-head p{font-size:16px;max-width:650px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 24px;border-radius:40px;background:var(--text);color:var(--bg);font-size:14px;font-weight:600;border:1px solid transparent;transition:transform .2s,opacity .2s;cursor:pointer}
+    .btn:hover{transform:translateY(-2px);opacity:.92}.btn-outline{background:transparent;color:var(--text);border-color:var(--border2)}
+    .btn-accent{background:#b9a4ff;color:#171326;border-color:#b9a4ff}
+    .btn-grey{background:#e2e2e2;color:#000;border-color:#e2e2e2}.btn-accent:hover{background:#c7b7ff;border-color:#c7b7ff}
+    nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:100;background:rgba(10,10,15,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border2)}
+    .nav-inner{max-width:1100px;height:100%;margin:auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px;white-space:nowrap}.brand img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid var(--border2)}
+    .brand span{font-family:var(--display);font-size:20px}.nav-links{display:flex;align-items:center;gap:27px;list-style:none}.nav-links a{font-size:14px;font-weight:500;color:var(--muted);transition:color .2s}.nav-links a:hover{color:var(--text)}
+    .menu-toggle{display:none;background:none;border:0;color:var(--text);font-size:25px;cursor:pointer}
+    .hero{padding:55px 0 48px}.hero-grid{display:grid;grid-template-columns:1.55fr .8fr;gap:55px;align-items:center}
+    .hero-kicker{font-size:15px;color:var(--gold);font-weight:600;letter-spacing:.02em}.hero h1{margin:17px 0 20px;max-width:700px}.hero-copy{font-size:17px;max-width:680px;line-height:1.8;color:var(--muted)}
+    .hero-points{list-style:none;display:grid;gap:9px;margin:24px 0 28px}.hero-points li{display:flex;gap:11px;align-items:flex-start;font-size:14.5px;color:var(--muted)}.check{color:var(--teal);font-weight:800}
+    .intake-note{margin:10px 0 0;font-size:13px;line-height:1.6;color:var(--gold)}.intake-note strong{font-weight:800}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px}.hero-note{font-size:clamp(18px,2vw,21px);font-weight:700;line-height:1.35;letter-spacing:.01em;color:var(--gold);margin-top:22px}
+    .mentor-card{background:var(--surface);border:1px solid var(--border2);border-radius:20px;padding:25px;text-align:left;box-shadow:0 25px 70px rgba(0,0,0,.2)}
+    .mentor-card img{width:100%;max-width:220px;aspect-ratio:1/1;object-fit:cover;object-position:40% 45%;border-radius:50%;border:1px solid var(--border2);display:block;margin:0 auto 18px}
+    .mentor-card h3{font-family:var(--display);font-weight:400;font-size:29px;text-align:center}.mentor-card .role{text-align:center;font-size:13px;margin:5px 0 18px}.mentor-credentials{display:grid;gap:9px;border-top:1px solid var(--border);padding-top:16px}.mentor-credentials span{font-size:13px;color:var(--muted)}
+    .quick-facts{border-block:1px solid var(--border);background:rgba(255,255,255,.018)}.facts{display:grid;grid-template-columns:repeat(4,1fr)}.fact{padding:20px 16px;border-right:1px solid var(--border)}.fact:last-child{border:0}.fact strong{display:block;font-family:var(--display);font-size:29px;font-weight:400;line-height:1.1}.fact span{font-size:12px;color:var(--subtle)}
+    .tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.tool{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:21px 22px;transition:transform .2s,border-color .2s}.tool:hover{transform:translateY(-3px);border-color:var(--border2)}.tool small{color:var(--accent);font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}.tool h3{font-size:18px;margin:8px 0}.tool p{font-size:13px;line-height:1.6}
+    .ai-band{margin-top:17px;padding:22px 25px;border:1px solid rgba(91,191,170,.25);background:linear-gradient(110deg,rgba(91,191,170,.08),rgba(123,110,246,.08));border-radius:15px;display:grid;grid-template-columns:auto 1fr;gap:17px;align-items:center}.ai-mark{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:rgba(91,191,170,.13);color:var(--teal);font-weight:800}.ai-band h3{font-size:16px;margin-bottom:4px}.ai-band p{font-size:13px}
+    .dark-section{background:var(--surface);border-block:1px solid var(--border)}
+    .phase-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.phase{background:var(--bg);border:1px solid var(--border);border-radius:17px;padding:24px}.phase .month{font-size:11px;letter-spacing:.15em;color:var(--teal);font-weight:700}.phase h3{font-family:var(--display);font-size:26px;font-weight:400;margin:9px 0}.phase p{font-size:13px;margin-bottom:15px}.phase ul{list-style:none;display:grid;gap:8px}.phase li{font-size:13px;color:var(--muted);padding-left:15px;position:relative}.phase li:before{content:'—';position:absolute;left:0;color:var(--accent)}
+    .week-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}.week-card{padding:23px;background:var(--bg);border:1px solid var(--border);border-radius:14px;min-height:158px;display:flex;flex-direction:column}.week-card .week-label{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--teal);font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}.week-card .module-tag{color:var(--accent);font-size:10px;letter-spacing:.08em;text-align:right}.week-card h3{font-family:var(--body);font-size:16px;font-weight:700;margin:11px 0 7px}.week-card p{font-size:12.5px;line-height:1.65}.week-card .session-focus{display:block;margin-top:14px;padding-top:11px;border-top:1px solid var(--border);font-size:12px;line-height:1.85;color:var(--muted)}
+    .roadmap-list{margin-top:22px;border-top:1px solid var(--border2)}
+    .roadmap-row{display:grid;grid-template-columns:92px 220px minmax(0,1fr);gap:18px;align-items:center;padding:15px 18px;border-bottom:1px solid var(--border);background:rgba(10,10,15,.38)}
+    .roadmap-week{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--teal);text-transform:uppercase}
+    .roadmap-row strong{font-size:14px;font-weight:700;color:var(--text)}
+    .roadmap-row>span:last-child{font-size:13px;color:var(--muted);line-height:1.5}
+    .roadmap-project{background:rgba(91,191,170,.045)}
+    .roadmap-career{background:rgba(123,110,246,.045)}
+    @media(max-width:700px){.roadmap-row{grid-template-columns:76px 1fr;gap:5px 12px;padding:13px 12px}.roadmap-row>span:last-child{grid-column:2;font-size:12px}}
+
+    .coverage-head{margin:46px 0 18px}.coverage-head .eyebrow{margin-bottom:9px}.coverage-head h3{font-family:var(--display);font-size:30px;font-weight:400;margin-bottom:8px}.coverage-head p{font-size:13px;max-width:720px}.coverage-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.coverage-card{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:20px}.coverage-card h4{font-size:14px;margin-bottom:11px;color:var(--teal)}.coverage-card ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}.coverage-card li{font-size:12.5px;color:var(--muted);padding-left:13px;position:relative}.coverage-card li:before{content:'•';position:absolute;left:0;color:var(--accent)}.optional{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(232,196,106,.3);padding:2px 6px;border-radius:20px;margin-left:5px;white-space:nowrap}
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.project{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:23px;min-height:180px}.project .num{font-size:11px;color:var(--teal);font-weight:700;letter-spacing:.12em}.project h3{font-family:var(--display);font-size:23px;font-weight:400;margin:12px 0 8px}.project p{font-size:13px}
+    .format-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}.session-list{display:grid;gap:12px}.session{display:flex;gap:15px;align-items:flex-start;padding:17px 19px;background:var(--surface);border:1px solid var(--border);border-radius:13px}.session-no{font-family:var(--display);font-size:25px;color:var(--accent);line-height:1}.session h3{font-size:15px;margin-bottom:4px}.session p{font-size:12px}.format-summary{background:linear-gradient(145deg,rgba(123,110,246,.13),rgba(91,191,170,.07)),var(--surface);border:1px solid var(--border2);border-radius:18px;padding:27px}.format-summary h3{font-family:var(--display);font-size:28px;font-weight:400;margin-bottom:14px}.format-numbers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.format-numbers div{padding:14px;background:rgba(0,0,0,.16);border:1px solid var(--border);border-radius:12px}.format-numbers strong{display:block;font-family:var(--display);font-size:28px;font-weight:400}.format-numbers span{font-size:11px;color:var(--muted)}
+    .mentor-section{display:grid;grid-template-columns:180px 1fr;gap:30px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:28px}.mentor-section img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:40% 45%;border-radius:50%}.mentor-section h3{font-family:var(--display);font-size:32px;font-weight:400;margin:5px 0 10px}.mentor-section p{font-size:14px;max-width:750px}.credential-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}.credential-chips span{font-size:11px;color:var(--muted);padding:6px 10px;border:1px solid var(--border2);border-radius:30px}
+
+    .placeholder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+    .placeholder-card{background:var(--surface);border:1px dashed var(--border2);border-radius:15px;padding:23px;min-height:150px}
+    .placeholder-card small{display:inline-block;color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin-bottom:10px}
+    .placeholder-card h3{font-family:var(--display);font-size:23px;font-weight:400;margin-bottom:8px}
+    .placeholder-card p{font-size:13px;line-height:1.65}
+    .placeholder-note{margin-top:15px;padding:13px 16px;background:rgba(123,110,246,.07);border:1px solid var(--border);border-radius:11px;color:var(--muted);font-size:12px}
+    .outcome-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .outcome-item{padding:16px 18px;border:1px solid var(--border);background:var(--surface);border-radius:12px;font-size:13px;color:var(--muted)}
+    .placeholder-profile{display:grid;grid-template-columns:160px 1fr;gap:25px;align-items:center;background:var(--surface);border:1px dashed var(--border2);border-radius:18px;padding:25px}
+    .placeholder-photo{aspect-ratio:1/1;border:1px dashed var(--border2);border-radius:50%;display:grid;place-items:center;color:var(--subtle);font-size:12px;text-align:center;padding:15px}
+    .placeholder-profile h3{font-family:var(--display);font-size:28px;font-weight:400;margin-bottom:8px}
+    @media(max-width:600px){.placeholder-grid,.outcome-list{grid-template-columns:1fr}.placeholder-profile{grid-template-columns:1fr}.placeholder-photo{max-width:145px;margin:auto}}
+
+    .faq{display:grid;grid-template-columns:1fr 1fr;gap:12px}.faq details{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:17px 19px}.faq summary{font-size:14px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:15px}.faq summary:after{content:'+';color:var(--accent);font-size:18px}.faq details[open] summary:after{content:'−'}.faq details p{font-size:13px;margin-top:12px;line-height:1.65}
+    .apply-panel{max-width:850px;margin:auto;text-align:center;padding:48px 35px;border-radius:22px;background:radial-gradient(ellipse at 15% 0,rgba(123,110,246,.2),transparent 60%),linear-gradient(120deg,#171622,#101b19);border:1px solid var(--border2)}.apply-panel h2{margin:10px 0 14px}.apply-panel p{max-width:600px;margin:0 auto 22px;font-size:14px}.apply-status{font-size:12px;color:var(--subtle);margin-top:13px}
+    footer{border-top:1px solid var(--border);padding:30px 0;color:var(--subtle);font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:900px){.nav-links{display:none;position:absolute;top:var(--nav-h);left:0;right:0;background:rgba(10,10,15,.98);padding:20px 26px 24px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--border2);gap:18px}.nav-links.open{display:flex}.menu-toggle{display:block}.nav-cta{display:none}.hero-grid{grid-template-columns:1fr;gap:30px}.mentor-card{max-width:430px}.tool-grid{grid-template-columns:repeat(2,1fr)}.phase-grid{grid-template-columns:1fr}.phase{padding:21px}.format-grid{grid-template-columns:1fr}.projects{grid-template-columns:1fr 1fr}}
+    @media(max-width:600px){:root{--nav-h:60px}.container{padding:0 19px}.nav-inner{padding:0 17px}.brand span{font-size:18px}.hero{padding:43px 0 38px}.hero-copy{font-size:15px}.hero-points li{font-size:13.5px}.facts{grid-template-columns:1fr 1fr}.fact{padding:15px 12px;border-bottom:1px solid var(--border)}.fact:nth-child(2){border-right:0}.fact:nth-child(3),.fact:nth-child(4){border-bottom:0}.fact strong{font-size:25px}.tool-grid,.projects,.faq{grid-template-columns:1fr}.tool{padding:18px}.weeks{grid-template-columns:1fr 1fr}.week{padding:13px}.ai-band{grid-template-columns:1fr}.mentor-section{grid-template-columns:1fr;padding:22px}.mentor-section img{max-width:150px}.apply-panel{padding:35px 20px}.section{padding:58px 0}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+      @media(max-width:900px){.week-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.week-grid{grid-template-columns:1fr}.coverage-grid{grid-template-columns:1fr}.coverage-card ul{grid-template-columns:1fr 1fr}}
+  
+    /* Responsive refinements: desktop, iPad/tablet and mobile */
+    @media (min-width:901px) and (max-width:1100px){
+      .container{padding-left:24px;padding-right:24px}
+      .hero-grid{grid-template-columns:minmax(0,1.35fr) minmax(260px,.75fr);gap:32px}
+    }
+    @media (max-width:900px){
+      .hero-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+      .hero-copy,.hero-points{max-width:760px}
+      .mentor-card{width:100%;max-width:520px;margin:0 auto}
+      .section-head{max-width:100%}
+      .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .fact:nth-child(2){border-right:0}
+      .fact:nth-child(3),.fact:nth-child(4){border-top:1px solid var(--border)}
+    }
+    @media (max-width:600px){
+      .container{width:100%;padding-left:18px;padding-right:18px}
+      .hero{padding:38px 0 34px}
+      .hero h1{font-size:clamp(42px,11vw,56px)}
+      .hero-kicker{font-size:13px;line-height:1.5}
+      .hero-copy{font-size:15px}
+      .hero-actions{display:grid;grid-template-columns:1fr;gap:10px}
+      .hero-actions .btn{width:100%;min-height:48px}
+      .hero-note{font-size:19px;margin-top:19px}
+      .mentor-card{padding:21px}
+      .nav-inner{padding-left:16px;padding-right:16px}
+      .brand{gap:9px}
+      .brand img{width:34px;height:34px}
+      .brand span{font-size:17px}
+      .section{padding:50px 0}
+      .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .fact{min-width:0}
+      .week-grid,.coverage-grid,.tool-grid,.projects,.faq{grid-template-columns:1fr}
+      .weeks{grid-template-columns:1fr 1fr}
+      .footer-inner{flex-direction:column}
+    }
+    @media (max-width:380px){
+      .container{padding-left:15px;padding-right:15px}
+      .hero h1{font-size:40px}
+      .weeks{grid-template-columns:1fr}
+      .hero-note{font-size:18px}
+    }
+
+
+    .credential-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+    .credential-chips span{font-size:11px;color:var(--muted);padding:7px 11px;border:1px solid var(--border2);border-radius:30px}
+    .proof-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 48px}
+    .proof-stats>div{background:var(--surface);border:1px solid var(--border2);border-radius:15px;padding:22px}
+    .proof-stats strong{display:block;font:400 34px var(--display);color:var(--teal)}
+    .proof-stats span{display:block;font-size:12px;color:var(--muted);line-height:1.5}
+    .testimonial-block{padding:30px 0;border-top:1px solid var(--border)}
+    .testimonial-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}
+    .testimonial-heading h3{font:400 clamp(25px,3vw,34px) var(--display);margin:5px 0 8px}
+    .testimonial-heading h3 em{color:var(--teal);font-style:italic}
+    .testimonial-heading p{font-size:13px;max-width:650px}
+    .slider-controls{display:flex;gap:8px;flex-shrink:0}
+    .scroll-btn{width:40px;height:40px;border:1px solid var(--border2);border-radius:50%;background:var(--surface2);color:var(--text);cursor:pointer}
+    .video-grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,auto);grid-auto-columns:minmax(260px, 1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 14px;scrollbar-width:thin;align-items:start}
+    .wa-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 14px;scrollbar-width:thin}
+    .video-card{flex:0 0 min(340px,82vw);aspect-ratio:16/9;overflow:hidden;border:1px solid var(--border2);border-radius:13px;scroll-snap-align:start;background:#000}
+.video-thumb{position:relative;display:block;width:100%;height:100%;overflow:hidden;background:#111}
+.video-thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease;opacity:.92}
+.video-thumb:hover img{transform:scale(1.04);opacity:1}
+.video-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:62px;height:44px;border-radius:13px;background:#f00;color:#fff;font-size:23px;padding-left:3px;box-shadow:0 4px 18px #0008}
+.video-watch-label{position:absolute;left:12px;bottom:10px;padding:6px 10px;border-radius:20px;background:#111d;color:#fff;font-size:12px;font-weight:700}
+    @media(max-width:700px){.video-grid{grid-auto-columns:minmax(230px,78vw);gap:12px}}
+    .video-card iframe{width:100%;height:100%;border:0}
+    .wa-card{flex:0 0 230px;scroll-snap-align:start;background:var(--surface);border:1px solid var(--border2);border-radius:13px;overflow:hidden}
+    .wa-card img{width:100%;height:auto;display:block}
+    .testi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .testi-card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border2);border-radius:14px;padding:19px;font-size:13px;color:var(--muted);line-height:1.65}
+    .testi-author{font-size:11px;font-weight:700;color:var(--teal);margin-top:auto;padding-top:14px}
+    .disclaimer{font-size:12px;color:var(--subtle);border:1px solid var(--border);background:rgba(255,255,255,.02);border-radius:12px;padding:15px;margin-top:22px}
+    .timeline{position:relative;max-width:900px;margin:10px auto 0}
+    .timeline:before{content:"";position:absolute;left:86px;top:10px;bottom:10px;width:1px;background:linear-gradient(var(--accent),var(--teal))}
+    .timeline-item{display:grid;grid-template-columns:70px 1fr;gap:38px;position:relative;padding:0 0 25px}
+    .timeline-year{font:400 19px var(--display);color:var(--teal);text-align:right}
+    .timeline-content{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:18px 20px}
+    .timeline-content:before{content:"";position:absolute;left:-26px;top:23px;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px rgba(123,110,246,.13)}
+    .timeline-content h3{font-size:16px;margin-bottom:7px}
+    .timeline-content p{font-size:13px;line-height:1.65}
+    .contact-panel{max-width:850px;margin:auto;text-align:center;padding:42px 28px;border:1px solid var(--border2);border-radius:20px;background:linear-gradient(120deg,rgba(123,110,246,.12),rgba(91,191,170,.08)),var(--surface)}
+    .contact-panel p{max-width:620px;margin:12px auto 20px;font-size:14px}
+    .contact-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+    .policy-note{font-size:12px;color:var(--subtle);margin-top:15px}
+    .sticky-enrol{position:fixed;z-index:90;bottom:14px;right:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+    @media(max-width:760px){.proof-stats{grid-template-columns:1fr}.testi-grid{grid-template-columns:1fr}.testimonial-heading{align-items:flex-start}.slider-controls{display:none}.timeline:before{left:0}.timeline-item{grid-template-columns:1fr;gap:7px;padding-left:22px}.timeline-year{text-align:left}.timeline-content:before{left:-27px}.sticky-enrol{left:14px;right:14px;bottom:10px}.sticky-enrol .btn{width:100%}}
+    @media(min-width:761px) and (max-width:980px){.testi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+    /* Written testimonials: horizontal, touch-friendly scroll carousel */
+    #text-testimonials .testi-grid{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 16px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;}
+    #text-testimonials .testi-card{flex:0 0 min(360px,82vw);min-height:250px;scroll-snap-align:start;}
+    /* Light cards with dark, readable text for written testimonials only */
+    #text-testimonials .testi-card{background:#f5f6fa;border:1px solid #d9dce5;color:#111827;}
+    #text-testimonials .testi-card div{color:#111827;}
+    #text-testimonials .testi-card strong,
+    #text-testimonials .testi-card b{color:#111827;}
+
+    #text-testimonials .slider-controls{display:flex;}
+    #text-testimonials .testi-grid::-webkit-scrollbar{height:7px;}
+    #text-testimonials .testi-grid::-webkit-scrollbar-thumb{background:var(--border2);border-radius:10px;}
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Khan Analytics home">
+        <img src="https://topmate-staging.s3.amazonaws.com/9NQoYHEJu9apWSS5kdpZmK.png" alt="Khan Analytics">
+        <span>Khan Analytics</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#curriculum">Curriculum</a></li>
+        <li><a href="#format">How it works</a></li>
+        <li><a href="#instructor">Instructor</a></li>
+        <li><a href="#stories">Results</a></li>
+        <li><a href="#my-journey">My Journey</a></li>
+        <li><a href="#faq">FAQs</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Khan Analytics presents</div>
+          <div class="hero-kicker">12-week live bootcamp · 24 sessions · 72 hours</div>
+          <h1>AI Data Analytics<br><em class="gradient">Bootcamp</em></h1>
+          <p class="hero-copy">Learn to analyse data, solve business problems and work smarter with AI. Build practical skills in Excel, SQL, Python and Power BI through live, hands-on sessions.</p>
+          <ul class="hero-points">
+            <li><span class="check">✓</span> Beginner-friendly learning path for students, graduates and professionals</li>
+            <li><span class="check">✓</span> AI integrated into the analytics workflow — not taught in isolation</li>
+            <li><span class="check">✓</span> Practical business cases, guided assignments and portfolio projects</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn btn-grey" id="brochureLink" href="#contact">Download Brochure</a>
+            <a class="btn btn-accent" id="enrollLink" href="#contact">Enroll now</a>
+          </div>
+          <p class="hero-note">Launching 09 January 2027 · Programme fee ₹25,000</p>
+          <p class="intake-note"><strong>Limited intake: 25 learners only.</strong> Admissions are on a first-come, first-served basis.</p>
+        </div>
+        <aside class="mentor-card">
+          <img src="https://raw.githubusercontent.com/KHAN-THE-ANALYST/MENTORSHIP/main/p1.png" alt="Mazher Khan">
+          <h3>Mazher Khan</h3>
+          <p class="role">Data Analytics Professional · Educator</p>
+          <div class="mentor-credentials">
+            <span>✦ 8+ years in Data Science & Analytics</span>
+            <span>✦ IIT (BHU) · B.Tech + M.Tech</span>
+            <span>✦ TEDx Speaker · International 30 Under 30</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="quick-facts"><div class="container facts">
+      <div class="fact"><strong>12 Weeks</strong><span>3-month bootcamp</span></div>
+      <div class="fact"><strong>24</strong><span>Live sessions</span></div>
+      <div class="fact"><strong>72 Hours</strong><span>Instructor-led learning</span></div>
+      <div class="fact"><strong>7 + 2 + 3</strong><span>Technical + project + career weeks</span></div>
+    </div></div>
+
+    <section class="section dark-section" id="curriculum">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">12-week roadmap</div><h2>A clear path from <span class="gradient">foundations to applied AI.</span></h2><p>12 weeks · 24 live sessions · 3 hours per session · 72 hours of learning.</p></div>
+        <div class="roadmap-list" aria-label="12-week bootcamp curriculum">
+          <div class="roadmap-row"><span class="roadmap-week">Week 01</span><strong>Foundations + Excel</strong><span>Analytics basics, KPIs, Excel formulas and functions</span></div>
+          <div class="roadmap-row"><span class="roadmap-week">Week 02</span><strong>Excel + SQL</strong><span>Lookups, PivotTables, data cleaning and SQL basics</span></div>
+          <div class="roadmap-row"><span class="roadmap-week">Week 03</span><strong>SQL</strong><span>Joins, aggregations, subqueries and business queries</span></div>
+          <div class="roadmap-row"><span class="roadmap-week">Week 04</span><strong>Advanced SQL + AI</strong><span>CTEs, window functions, ETL, AI-assisted SQL and optional Git</span></div>
+          <div class="roadmap-row"><span class="roadmap-week">Week 05</span><strong>Python + Pandas</strong><span>Python fundamentals, data cleaning and analysis</span></div>
+          <div class="roadmap-row"><span class="roadmap-week">Week 06</span><strong>Maths + Statistics + ML</strong><span>Statistics, hypothesis testing, A/B testing and ML basics</span></div>
+          <div class="roadmap-row"><span class="roadmap-week">Week 07</span><strong>Power BI + Cloud + AI</strong><span>Data modelling, DAX, dashboards and cloud fundamentals</span></div>
+          <div class="roadmap-row roadmap-project"><span class="roadmap-week">Week 08</span><strong>Project 01</strong><span>Business data analysis using Excel, SQL and Python</span></div>
+          <div class="roadmap-row roadmap-project"><span class="roadmap-week">Week 09</span><strong>Project 02</strong><span>End-to-end Power BI dashboard and project presentation</span></div>
+          <div class="roadmap-row roadmap-career"><span class="roadmap-week">Week 10</span><strong>Career Readiness 01</strong><span>Resume, LinkedIn and job applications</span></div>
+          <div class="roadmap-row roadmap-career"><span class="roadmap-week">Week 11</span><strong>Career Readiness 02</strong><span>Technical interviews, puzzles, guesstimates and case studies</span></div>
+          <div class="roadmap-row roadmap-career"><span class="roadmap-week">Week 12</span><strong>Career Readiness 03</strong><span>Mock interviews, behavioural questions and project presentation</span></div>
+        </div>
+      </div>
+    </section>
+
+    
+
+    
+
+    <section class="section" id="format">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Learning experience</div>
+          <h2>How the bootcamp <span class="gradient">works.</span></h2>
+          <p>A structured, hands-on learning journey: learn concepts in live classes, practise with guided exercises, clarify doubts and apply your skills through two practical projects.</p>
+        </div>
+        <div class="placeholder-grid">
+          <article class="placeholder-card">
+            <small>01 · Live classes</small>
+            <h3>Learn directly from an industry practitioner</h3>
+            <p>Attend 24 live sessions over 12 weeks, with two 3-hour classes each week. Learn through practical demos, business examples and interactive Q&A. Schedule and joining details will be shared before the bootcamp.</p>
+          </article>
+          <article class="placeholder-card">
+            <small>02 · Assignments</small>
+            <h3>Practise what you learn</h3>
+            <p>Practise each topic with guided exercises and datasets using Excel, SQL, Python and Power BI. Assignment details will be shared during the programme.</p>
+          </article>
+          <article class="placeholder-card">
+            <small>03 · Mentorship</small>
+            <h3>Ask questions and strengthen your understanding</h3>
+            <p>Ask questions, clarify concepts and get guidance on exercises and projects through the lens of real-world analytics.</p>
+          </article>
+          <article class="placeholder-card">
+            <small>04 · Projects</small>
+            <h3>Apply your skills to practical business problems</h3>
+            <p>Apply your skills through two projects: business data analysis using Excel, SQL and Python, and an end-to-end Power BI dashboard with insights.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+<section class="section dark-section" id="instructor">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Meet your instructor</div>
+      <h2>Learn from <span class="gradient">industry experience.</span></h2>
+      <p>Practical analytics education shaped by real business problems, professional experience and years of mentoring learners.</p>
+    </div>
+    <div class="mentor-section">
+      <img src="https://raw.githubusercontent.com/KHAN-THE-ANALYST/MENTORSHIP/main/p1.png" alt="Mazher Khan, data analytics educator" loading="lazy">
+      <div>
+        <h3>Mazher Khan</h3>
+        <p>Data Science &amp; Analytics professional, educator and mentor with 8+ years of experience across retail, e-commerce and healthcare. An IIT (BHU) Dual Degree graduate, TEDx Speaker and International 30 Under 30 awardee. I bring industry context into the classroom so learners understand not only how to use analytics tools, but how to solve business problems with them.</p>
+        <div class="credential-chips">
+          <span>IIT (BHU) · B.Tech + M.Tech</span><span>8+ years in Data &amp; Analytics</span>
+          <span>TEDx Speaker</span><span>International 30 Under 30 · GGI</span>
+          <span>Topmate Data Creator Award</span><span>Top 0.1% Global Mentor · Topmate</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="stories">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Learner outcomes</div>
+      <h2>Real results. <span class="gradient">Real careers.</span></h2>
+      <p>Explore learner journeys, placement experiences and feedback from people I have supported through analytics mentorship. These are mentorship outcomes and are not a promise of placement through this bootcamp.</p>
+    </div>
+    <div class="proof-stats">
+      <div><strong>441+</strong><span>professionals supported into jobs through 1:1 mentorship</span></div>
+      <div><strong>12+</strong><span>countries represented in learner journeys</span></div>
+      <div><strong>3,000+</strong><span>one-on-one mentorship sessions conducted</span></div>
+    </div>
+    <div class="testimonial-block" id="video-testimonials">
+      <div class="testimonial-heading">
+        <div><span class="eyebrow">Learner stories · Watch</span><h3>Placed Students: <em>Video Testimonials</em></h3>
+        <p>From freshers to career-pivoters — watch their journeys into high-impact data roles.</p></div>
+        <div class="slider-controls"><button type="button" class="scroll-btn" data-scroll="-1" data-target="videoGrid" aria-label="Scroll video testimonials left">←</button><button type="button" class="scroll-btn" data-scroll="1" data-target="videoGrid" aria-label="Scroll video testimonials right">→</button></div>
+      </div>
+      <div class="video-grid" id="videoGrid"><article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=pvRWWuTd6Zk" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 1 on YouTube"><img src="https://i.ytimg.com/vi/pvRWWuTd6Zk/hqdefault.jpg" alt="Placed student video testimonial 1" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=oN411PAkU80" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 2 on YouTube"><img src="https://i.ytimg.com/vi/oN411PAkU80/hqdefault.jpg" alt="Placed student video testimonial 2" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=0vn0HoRtTdI" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 3 on YouTube"><img src="https://i.ytimg.com/vi/0vn0HoRtTdI/hqdefault.jpg" alt="Placed student video testimonial 3" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=A-aMk7EgYp4" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 4 on YouTube"><img src="https://i.ytimg.com/vi/A-aMk7EgYp4/hqdefault.jpg" alt="Placed student video testimonial 4" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=ZbM6VhU5TxQ" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 5 on YouTube"><img src="https://i.ytimg.com/vi/ZbM6VhU5TxQ/hqdefault.jpg" alt="Placed student video testimonial 5" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=yy-U11S3hew" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 6 on YouTube"><img src="https://i.ytimg.com/vi/yy-U11S3hew/hqdefault.jpg" alt="Placed student video testimonial 6" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=A19_-WC0k6M" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 7 on YouTube"><img src="https://i.ytimg.com/vi/A19_-WC0k6M/hqdefault.jpg" alt="Placed student video testimonial 7" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=L3my5L_HJak" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 8 on YouTube"><img src="https://i.ytimg.com/vi/L3my5L_HJak/hqdefault.jpg" alt="Placed student video testimonial 8" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=gKfWqwfC4Rs" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 9 on YouTube"><img src="https://i.ytimg.com/vi/gKfWqwfC4Rs/hqdefault.jpg" alt="Placed student video testimonial 9" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=3bt2con5Os8" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 10 on YouTube"><img src="https://i.ytimg.com/vi/3bt2con5Os8/hqdefault.jpg" alt="Placed student video testimonial 10" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=kXggvYJDjTE" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 11 on YouTube"><img src="https://i.ytimg.com/vi/kXggvYJDjTE/hqdefault.jpg" alt="Placed student video testimonial 11" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=EiNarm1JCr0" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 12 on YouTube"><img src="https://i.ytimg.com/vi/EiNarm1JCr0/hqdefault.jpg" alt="Placed student video testimonial 12" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=AWcKLWOiJYU" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 13 on YouTube"><img src="https://i.ytimg.com/vi/AWcKLWOiJYU/hqdefault.jpg" alt="Placed student video testimonial 13" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=GVqYHLGEfUk" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 14 on YouTube"><img src="https://i.ytimg.com/vi/GVqYHLGEfUk/hqdefault.jpg" alt="Placed student video testimonial 14" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=01WVWAb141Y" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 15 on YouTube"><img src="https://i.ytimg.com/vi/01WVWAb141Y/hqdefault.jpg" alt="Placed student video testimonial 15" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=VWk7xfvN3UM" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 16 on YouTube"><img src="https://i.ytimg.com/vi/VWk7xfvN3UM/hqdefault.jpg" alt="Placed student video testimonial 16" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=M_itRHB4gt4" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 17 on YouTube"><img src="https://i.ytimg.com/vi/M_itRHB4gt4/hqdefault.jpg" alt="Placed student video testimonial 17" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=45DNtHSxqd0" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 18 on YouTube"><img src="https://i.ytimg.com/vi/45DNtHSxqd0/hqdefault.jpg" alt="Placed student video testimonial 18" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=rd7l5LbB9AM" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 19 on YouTube"><img src="https://i.ytimg.com/vi/rd7l5LbB9AM/hqdefault.jpg" alt="Placed student video testimonial 19" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=zTDwCM_M4HQ" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 20 on YouTube"><img src="https://i.ytimg.com/vi/zTDwCM_M4HQ/hqdefault.jpg" alt="Placed student video testimonial 20" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=-tYp6Lkg7q0" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 21 on YouTube"><img src="https://i.ytimg.com/vi/-tYp6Lkg7q0/hqdefault.jpg" alt="Placed student video testimonial 21" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=ryrV29Zq0_k" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 22 on YouTube"><img src="https://i.ytimg.com/vi/ryrV29Zq0_k/hqdefault.jpg" alt="Placed student video testimonial 22" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=hXX7y6a7Fzs" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 23 on YouTube"><img src="https://i.ytimg.com/vi/hXX7y6a7Fzs/hqdefault.jpg" alt="Placed student video testimonial 23" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=O3OQX7LaAfw" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 24 on YouTube"><img src="https://i.ytimg.com/vi/O3OQX7LaAfw/hqdefault.jpg" alt="Placed student video testimonial 24" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=vOz2yGSbzt0" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 25 on YouTube"><img src="https://i.ytimg.com/vi/vOz2yGSbzt0/hqdefault.jpg" alt="Placed student video testimonial 25" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=caiDt9rbbDU" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 26 on YouTube"><img src="https://i.ytimg.com/vi/caiDt9rbbDU/hqdefault.jpg" alt="Placed student video testimonial 26" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=22Rb0dd9Oi4" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 27 on YouTube"><img src="https://i.ytimg.com/vi/22Rb0dd9Oi4/hqdefault.jpg" alt="Placed student video testimonial 27" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=Q3lUTOnBZ5E" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 28 on YouTube"><img src="https://i.ytimg.com/vi/Q3lUTOnBZ5E/hqdefault.jpg" alt="Placed student video testimonial 28" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=DM3IyiF8cbE" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 29 on YouTube"><img src="https://i.ytimg.com/vi/DM3IyiF8cbE/hqdefault.jpg" alt="Placed student video testimonial 29" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=ysl4_UUDgew" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 30 on YouTube"><img src="https://i.ytimg.com/vi/ysl4_UUDgew/hqdefault.jpg" alt="Placed student video testimonial 30" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=v0Ma_HuGaYU" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 31 on YouTube"><img src="https://i.ytimg.com/vi/v0Ma_HuGaYU/hqdefault.jpg" alt="Placed student video testimonial 31" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=uD2kGd4CpMA" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 32 on YouTube"><img src="https://i.ytimg.com/vi/uD2kGd4CpMA/hqdefault.jpg" alt="Placed student video testimonial 32" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=87eKpzhlg78" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 33 on YouTube"><img src="https://i.ytimg.com/vi/87eKpzhlg78/hqdefault.jpg" alt="Placed student video testimonial 33" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=bn0Vl97p_k0" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 34 on YouTube"><img src="https://i.ytimg.com/vi/bn0Vl97p_k0/hqdefault.jpg" alt="Placed student video testimonial 34" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=Uo1oB4cn3l0" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 35 on YouTube"><img src="https://i.ytimg.com/vi/Uo1oB4cn3l0/hqdefault.jpg" alt="Placed student video testimonial 35" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=kEx3F4nhoOk" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 36 on YouTube"><img src="https://i.ytimg.com/vi/kEx3F4nhoOk/hqdefault.jpg" alt="Placed student video testimonial 36" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=hModnA4IbqQ" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 37 on YouTube"><img src="https://i.ytimg.com/vi/hModnA4IbqQ/hqdefault.jpg" alt="Placed student video testimonial 37" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=Y7k72yYtvX4" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 38 on YouTube"><img src="https://i.ytimg.com/vi/Y7k72yYtvX4/hqdefault.jpg" alt="Placed student video testimonial 38" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=EswcD-dDnls" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 39 on YouTube"><img src="https://i.ytimg.com/vi/EswcD-dDnls/hqdefault.jpg" alt="Placed student video testimonial 39" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=o26UWIHGyQA" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 40 on YouTube"><img src="https://i.ytimg.com/vi/o26UWIHGyQA/hqdefault.jpg" alt="Placed student video testimonial 40" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article>
+<article class="video-card"><a class="video-thumb" href="https://www.youtube.com/watch?v=vAd5NFmV0kg" target="_blank" rel="noopener noreferrer" aria-label="Watch Placed student video testimonial 41 on YouTube"><img src="https://i.ytimg.com/vi/vAd5NFmV0kg/hqdefault.jpg" alt="Placed student video testimonial 41" loading="lazy" decoding="async"><span class="video-play" aria-hidden="true">▶</span><span class="video-watch-label">Watch on YouTube</span></a></article></div>
+    </div>
+    <div class="testimonial-block" id="whatsapp-testimonials">
+      <div class="testimonial-heading">
+        <div><span class="eyebrow">Learner stories · Messages</span><h3>Placed Students: <em>WhatsApp Testimonials</em></h3>
+        <p>Feedback and messages shared by learners during their career journeys.</p></div>
+        <div class="slider-controls"><button type="button" class="scroll-btn" data-scroll="-1" data-target="waTrack" aria-label="Scroll WhatsApp testimonials left">←</button><button type="button" class="scroll-btn" data-scroll="1" data-target="waTrack" aria-label="Scroll WhatsApp testimonials right">→</button></div>
+      </div>
+      <div class="wa-track" id="waTrack"><figure class="wa-card"><img src="https://raw.githubusercontent.com/khan-theanalyst/Mentorship/main/T1.webp" alt="WhatsApp learner testimonial 1" loading="lazy" decoding="async"></figure>
+<figure class="wa-card"><img src="https://raw.githubusercontent.com/khan-theanalyst/Mentorship/main/T2.webp" alt="WhatsApp learner testimonial 2" loading="lazy" decoding="async"></figure>
+<figure class="wa-card"><img src="https://raw.githubusercontent.com/khan-theanalyst/Mentorship/main/T3.webp" alt="WhatsApp learner testimonial 3" loading="lazy" decoding="async"></figure>
+<figure class="wa-card"><img src="https://raw.githubusercontent.com/khan-theanalyst/Mentorship/main/T4.webp" alt="WhatsApp learner testimonial 4" loading="lazy" decoding="async"></figure>
+<figure class="wa-card"><img src="https://raw.githubusercontent.com/khan-theanalyst/Mentorship/main/T5.webp" alt="WhatsApp learner testimonial 5" loading="lazy" decoding="async"></figure>
+<figure class="wa-card"><img src="https://raw.githubusercontent.com/khan-theanalyst/Mentorship/main/T6.webp" alt="WhatsApp learner testimonial 6" loading="lazy" decoding="async"></figure>
+<figure class="wa-card"><img src="https://raw.githubusercontent.com/khan-theanalyst/Mentorship/main/T7.webp" alt="WhatsApp learner testimonial 7" loading="lazy" decoding="async"></figure>
+<figure class="wa-card"><img src="https://raw.githubusercontent.com/khan-theanalyst/Mentorship/main/T8.webp" alt="WhatsApp learner testimonial 8" loading="lazy" decoding="async"></figure>
+<figure class="wa-card"><img src="https://raw.githubusercontent.com/khan-theanalyst/Mentorship/main/T9.webp" alt="WhatsApp learner testimonial 9" loading="lazy" decoding="async"></figure>
+<figure class="wa-card"><img src="https://raw.githubusercontent.com/khan-theanalyst/Mentorship/main/T10.webp" alt="WhatsApp learner testimonial 10" loading="lazy" decoding="async"></figure>
+<figure class="wa-card"><img src="https://raw.githubusercontent.com/khan-theanalyst/Mentorship/main/T11.webp" alt="WhatsApp learner testimonial 11" loading="lazy" decoding="async"></figure>
+<figure class="wa-card"><img src="https://raw.githubusercontent.com/khan-theanalyst/Mentorship/main/T12.webp" alt="WhatsApp learner testimonial 12" loading="lazy" decoding="async"></figure>
+<figure class="wa-card"><img src="https://raw.githubusercontent.com/khan-theanalyst/Mentorship/main/T13.webp" alt="WhatsApp learner testimonial 13" loading="lazy" decoding="async"></figure>
+<figure class="wa-card"><img src="https://raw.githubusercontent.com/khan-theanalyst/Mentorship/main/T14.webp" alt="WhatsApp learner testimonial 14" loading="lazy" decoding="async"></figure>
+<figure class="wa-card"><img src="https://raw.githubusercontent.com/khan-theanalyst/Mentorship/main/T15.webp" alt="WhatsApp learner testimonial 15" loading="lazy" decoding="async"></figure>
+<figure class="wa-card"><img src="https://raw.githubusercontent.com/khan-theanalyst/Mentorship/main/T16.webp" alt="WhatsApp learner testimonial 16" loading="lazy" decoding="async"></figure>
+<figure class="wa-card"><img src="https://raw.githubusercontent.com/khan-theanalyst/Mentorship/main/T17.webp" alt="WhatsApp learner testimonial 17" loading="lazy" decoding="async"></figure>
+<figure class="wa-card"><img src="https://raw.githubusercontent.com/khan-theanalyst/Mentorship/main/T18.webp" alt="WhatsApp learner testimonial 18" loading="lazy" decoding="async"></figure>
+<figure class="wa-card"><img src="https://raw.githubusercontent.com/khan-theanalyst/Mentorship/main/T19.webp" alt="WhatsApp learner testimonial 19" loading="lazy" decoding="async"></figure>
+<figure class="wa-card"><img src="https://raw.githubusercontent.com/khan-theanalyst/Mentorship/main/T20.webp" alt="WhatsApp learner testimonial 20" loading="lazy" decoding="async"></figure>
+<figure class="wa-card"><img src="https://raw.githubusercontent.com/khan-theanalyst/Mentorship/main/T21.webp" alt="WhatsApp learner testimonial 21" loading="lazy" decoding="async"></figure>
+<figure class="wa-card"><img src="https://raw.githubusercontent.com/khan-theanalyst/Mentorship/main/T22.webp" alt="WhatsApp learner testimonial 22" loading="lazy" decoding="async"></figure>
+<figure class="wa-card"><img src="https://raw.githubusercontent.com/khan-theanalyst/Mentorship/main/T23.webp" alt="WhatsApp learner testimonial 23" loading="lazy" decoding="async"></figure>
+<figure class="wa-card"><img src="https://raw.githubusercontent.com/khan-theanalyst/Mentorship/main/T24.webp" alt="WhatsApp learner testimonial 24" loading="lazy" decoding="async"></figure>
+<figure class="wa-card"><img src="https://raw.githubusercontent.com/khan-theanalyst/Mentorship/main/T25.webp" alt="WhatsApp learner testimonial 25" loading="lazy" decoding="async"></figure>
+<figure class="wa-card"><img src="https://raw.githubusercontent.com/khan-theanalyst/Mentorship/main/T26.webp" alt="WhatsApp learner testimonial 26" loading="lazy" decoding="async"></figure>
+<figure class="wa-card"><img src="https://raw.githubusercontent.com/khan-theanalyst/Mentorship/main/T27.webp" alt="WhatsApp learner testimonial 27" loading="lazy" decoding="async"></figure>
+<figure class="wa-card"><img src="https://raw.githubusercontent.com/khan-theanalyst/Mentorship/main/T28.webp" alt="WhatsApp learner testimonial 28" loading="lazy" decoding="async"></figure>
+<figure class="wa-card"><img src="https://raw.githubusercontent.com/khan-theanalyst/Mentorship/main/T29.webp" alt="WhatsApp learner testimonial 29" loading="lazy" decoding="async"></figure></div>
+    </div>
+    <div class="testimonial-block" id="text-testimonials">
+      <div class="testimonial-heading">
+        <div><span class="eyebrow">Learner stories · In their words</span><h3>Voices from <em>12+ countries</em> — Written Testimonials</h3>
+        <p>Written feedback from learners who received individual mentorship and career guidance.</p></div>
+        <div class="slider-controls"><button type="button" class="scroll-btn" data-scroll="-1" data-target="testiGrid" aria-label="Scroll written testimonials left">←</button><button type="button" class="scroll-btn" data-scroll="1" data-target="testiGrid" aria-label="Scroll written testimonials right">→</button></div>
+      </div>
+      <div class="testi-grid" id="testiGrid">
+        <div class="testi-card"><div>Choosing Mazher as my mentor changed how I approached my career. I built strong SQL, Python, and analytics skills step by step. Real-world projects helped me showcase work on my resume. Resume feedback improved my shortlisting chances significantly. Mock interviews clarified expectations. I also learned to apply strategically using referrals and cold emailing, which gave me a clear edge.</div><div class="testi-author">Ashwin Sahgal · Pune, India 🇮🇳</div></div><div class="testi-card"><div>Before joining, I was confused about what to focus on. The sessions brought clarity and structure to my preparation. I worked on meaningful SQL and Python projects to understand real use cases. My resume was reviewed multiple times, each iteration improving it. Interview prep was practical and built my confidence. I also learned job application and networking strategies effectively.</div><div class="testi-author">Priyanka Singh · Sacramento, USA 🇺🇸</div></div><div class="testi-card"><div>The mentorship was highly structured and focused on practical learning. Instead of random tutorials, I followed a clear roadmap covering analytics, tools, and projects. I built end-to-end projects I could explain confidently in interviews. Resume feedback helped highlight my strengths. Mock interviews gave realistic insight into company evaluations. Referral and outreach strategies improved my job search.</div><div class="testi-author">Priyal Savla · London, UK 🇬🇧</div></div><div class="testi-card"><div>What made this mentorship different was the focus on real-world problem solving. I worked on actual datasets, which helped me think like a data analyst. The resume improvement process was detailed, teaching me to present work effectively. Interview prep covered both technical and behavioral aspects, boosting my confidence. Networking and cold emailing guidance helped me explore more opportunities.</div><div class="testi-author">Chirag Rathod · Brampton, Canada 🇨🇦</div></div><div class="testi-card"><div>I struggled with consistency before joining, but the mentorship kept me on track. Weekly goals and regular feedback ensured accountability. I improved SQL and Python skills significantly through guided projects. Resume reviews refined my profile and highlighted relevant experience. Mock interviews helped me communicate thoughts clearly. I also learned to apply strategically rather than randomly.</div><div class="testi-author">Akshaansh Gautam · Dublin, Ireland 🇮🇪</div></div><div class="testi-card"><div>The biggest advantage was having a clear roadmap. I focused on the right skills instead of wasting time on unnecessary topics. Projects were aligned with real-world scenarios, making them valuable for interviews. My resume improved greatly after multiple feedback sessions. Interview prep was structured and helped me approach different question types. I also learned networking and referral strategies.</div><div class="testi-author">Vinay Mamillapalli · Hyderabad, India 🇮🇳</div></div><div class="testi-card"><div>After a career gap, I was unsure how to restart. The mentorship helped me regain confidence and build skills gradually. I worked on practical projects that strengthened my analytics understanding. Resume guidance helped me present experience effectively despite the gap. Interview prep sessions helped me overcome fear and improve communication. Constant support made it easier to stay consistent.</div><div class="testi-author">Ravneet Kaur · London, UK 🇬🇧</div></div><div class="testi-card"><div>The sessions were easy to understand and focused on clarity. Complex topics were broken into simple steps, making learning smooth. I worked on multiple projects applying concepts in real scenarios. Resume reviews were detailed and helped me improve my profile significantly. Mock interviews helped me practice and gain confidence. I also learned to approach job applications more strategically.</div><div class="testi-author">Ankita Choudhury · Bengaluru, India 🇮🇳</div></div><div class="testi-card"><div>The mentorship helped me build consistency in my learning. Weekly targets and feedback sessions kept me on track. I improved technical skills through hands-on projects and practical exercises. Resume guidance helped me present my work effectively. Interview preparation sessions clarified expectations. I also learned networking and outreach strategies that helped me explore more opportunities.</div><div class="testi-author">Saru Magar · Sydney, Australia 🇦🇺</div></div><div class="testi-card"><div>I was confused about where to start before joining. The structured roadmap helped me focus on the right skills and topics. I worked on meaningful projects I could showcase confidently. Resume feedback improved my profile and increased shortlisting chances. Mock interviews helped me gain confidence and communicate better. I also learned how to approach job applications more effectively.</div><div class="testi-author">Suman Chaudhary · Noida, India 🇮🇳</div></div><div class="testi-card"><div>The mentorship combined technical learning with career guidance. I improved analytics skills while working on projects and building my resume. Interview prep sessions helped me understand expectations clearly. The structured approach and continuous feedback kept me consistent. I also learned how to apply strategically and reach out to recruiters, which made a big difference in my confidence.</div><div class="testi-author">Subaira · Dubai, UAE 🇦🇪</div></div><div class="testi-card"><div>The practical approach made this mentorship very effective. I worked on case studies and projects that helped me understand real-world scenarios. Resume reviews improved my profile significantly. Interview preparation sessions were very helpful in building confidence. I also gained insights into networking and outreach strategies. Overall, the experience helped me grow both technically and professionally.</div><div class="testi-author">Anil Singh Rawat · New Delhi, India 🇮🇳</div></div><div class="testi-card"><div>This mentorship played a key role in helping me secure an analytics role. The structured learning, project work, and resume building made a significant difference. Mock interviews helped me prepare and refine my answers effectively. Continuous feedback and support kept me motivated throughout the journey. I left with stronger skills, a polished resume, and confidence to pursue new roles.</div><div class="testi-author">Pranay Anil Talware · Bengaluru, India 🇮🇳</div></div><div class="testi-card"><div>The focus on real-world skills helped me gain confidence quickly. I worked on projects relevant to industry requirements, making learning practical. Resume guidance helped me present my work more effectively. Interview preparation sessions were very practical and realistic. I also learned how to approach job applications strategically. This mentorship made a big difference in my overall preparation and readiness.</div><div class="testi-author">Raghav · Santa Clara, USA 🇺🇸</div></div><div class="testi-card"><div>Each session added value and helped me improve gradually. The structured approach made learning much more effective overall. I worked on projects, improved my resume, and prepared for interviews in a systematic way. Feedback sessions were very helpful in identifying gaps and refining my approach. I now feel significantly more confident in my skills and readiness to face interviews.</div><div class="testi-author">Sravani Pilla · Maryland, USA 🇺🇸</div></div><div class="testi-card"><div>The mentorship helped me identify my strengths and improve my weak areas. Guidance was practical and easy to follow throughout the program. I worked on projects that helped me understand analytics concepts better. Resume feedback improved my profile significantly, increasing shortlisting chances. I also gained confidence in interviews through regular mock sessions and structured preparation.</div><div class="testi-author">Armash Kazi · Ratnagiri, India 🇮🇳</div></div><div class="testi-card"><div>Even with time zone differences, the support remained consistent throughout the program. The structured plan and regular feedback helped me stay on track. I improved my technical skills and gained confidence through hands-on projects. Interview preparation sessions were very helpful and realistic. I now feel more prepared and equipped to face analytics opportunities with clarity and confidence.</div><div class="testi-author">Ashima Sharma · Edmonton, Canada 🇨🇦</div></div><div class="testi-card"><div>The mentorship helped me build confidence step by step. From learning concepts to working on projects and preparing for interviews, everything was covered systematically. The structured approach made learning easier and more focused. I also learned how to approach job applications effectively using referrals and outreach. I now feel more ready to take on analytics roles confidently.</div><div class="testi-author">Rayyan Mohammed · Monroe, USA 🇺🇸</div></div><div class="testi-card"><div>Regular feedback and structured guidance helped me stay motivated throughout my preparation. The sessions were practical and focused on real-world application. I improved my technical skills and gained confidence through consistent practice. Mock interview sessions helped me perform better under pressure. The mentorship helped me prepare more effectively for interviews and job applications.</div><div class="testi-author">Harshitha T · Bangalore, India 🇮🇳</div></div><div class="testi-card"><div>The mentorship pushed me beyond my comfort zone in the best way possible. I improved both technically and mentally through structured sessions and guided projects. The continuous support kept me consistent even during challenging phases. Resume feedback and interview preparation helped me present myself more confidently. I now feel significantly more prepared for analytics opportunities.</div><div class="testi-author">Rohan Mengde · Düsseldorf, Germany 🇩🇪</div></div><div class="testi-card"><div>A clear roadmap helped me stay focused throughout my preparation journey. The mentorship provided structure where I had none before, guiding me on skills, projects, and resume building. Interview preparation was practical and helped me communicate more confidently. I also learned how to approach applications strategically. The guidance made a big difference in how I approach my career.</div><div class="testi-author">Roshni Vora · Dubai, UAE 🇦🇪</div></div><div class="testi-card"><div>The structured approach improved my interview preparation and confidence significantly. Sessions focused on practical skills and real-world projects, making learning purposeful. Resume feedback helped me present my profile more effectively. Mock interviews gave me a realistic understanding of what companies expect. I now feel ready to pursue opportunities with clarity, confidence, and a stronger skill set.</div><div class="testi-author">Sai Krishna Bharadwaj · Hyderabad, India 🇮🇳</div></div><div class="testi-card"><div>The sessions were engaging and practical throughout the program. I learned how to apply analytics concepts in real-world scenarios through guided projects. Resume feedback helped me highlight my strengths better. Interview preparation was structured and helped me gain clarity and confidence. I also learned how to approach job applications strategically. The mentorship made a meaningful difference in my readiness.</div><div class="testi-author">M Shakeer Hussain · Bangalore, India 🇮🇳</div></div><div class="testi-card"><div>I learned the importance of consistency and structured thinking through this mentorship. The roadmap kept me focused and helped me avoid wasting time on irrelevant topics. I worked on projects and improved my resume significantly. Mock interviews helped me structure my answers better. The mentorship added real value to my preparation and gave me confidence to pursue analytics roles.</div><div class="testi-author">Shaik Mohammed · San Antonio, USA 🇺🇸</div></div><div class="testi-card"><div>The mentorship improved both my technical skills and confidence significantly. Structured sessions and hands-on projects helped me understand analytics in a practical way. Resume reviews were detailed and helped me improve my profile. Interview preparation sessions were very useful in building confidence and refining my answers. I now feel more capable and ready to pursue analytics opportunities.</div><div class="testi-author">Revathi Datla · Munich, Germany 🇩🇪</div></div><div class="testi-card"><div>The structured mentoring kept me accountable and focused during uncertain phases of my career journey. Sessions were practical and consistently guided me toward the right skills and projects. Resume feedback and mock interview preparation helped me gain clarity and confidence. I also learned how to approach job applications strategically. The mentorship provided the direction I needed to move forward.</div><div class="testi-author">Rajesh · Helsinki, Finland 🇫🇮</div></div><div class="testi-card"><div>The mentorship helped me build a strong roadmap aligned with my career goals in analytics. I worked on meaningful projects that improved my understanding of real-world data problems. Resume guidance helped me present my profile more effectively. Interview preparation sessions were very helpful. I also learned how to approach job applications and networking more strategically and confidently.</div><div class="testi-author">Bishnu Khanal · Darwin, Australia 🇦🇺</div></div><div class="testi-card"><div>I gained clarity and confidence through structured learning and consistent guidance throughout this program. Sessions focused on practical skills and hands-on projects that improved my understanding. Resume feedback helped me improve my profile significantly. Mock interviews gave me confidence to perform better. I also learned how to approach job applications and networking more strategically and effectively.</div><div class="testi-author">Adi Narayana Reddy · London, UK 🇬🇧</div></div><div class="testi-card"><div>Hands-on projects and structured sessions helped me build strong analytics skills from the ground up. Each week had clear goals that kept me focused and consistent. Resume feedback improved my profile and increased shortlisting chances. Mock interviews helped me gain confidence and refine my communication. I also learned how to approach job applications and networking more strategically and effectively.</div><div class="testi-author">Abhijeeth S · Toronto, Canada 🇨🇦</div></div><div class="testi-card"><div>The mentorship moved me from confusion to clarity. I started without a proper plan, but the structured roadmap helped me focus on SQL, Python, and analytics fundamentals. Real-world projects strengthened my understanding. Resume reviews helped me present my work effectively. Mock interviews built confidence. I also learned to apply strategically through referrals and outreach, improving my response rate.</div><div class="testi-author">Aishwarya Pandit · Pune, India 🇮🇳</div></div><div class="testi-card"><div>What I liked most was the practical approach. Instead of just theory, I worked on real datasets and solved business problems, helping me understand analytics better. Resume feedback sessions improved my profile significantly. Interview preparation was structured and gave me clarity on expectations. I also learned how to approach job applications and networking effectively, making preparation more focused.</div><div class="testi-author">Sakshi Saha · Kolkata, India 🇮🇳</div></div><div class="testi-card"><div>The mentorship helped me build consistency in my learning. Weekly goals and regular feedback kept me on track. I improved SQL and Python skills through hands-on projects. Resume guidance helped me highlight my strengths better. Mock interviews gave me confidence to face real scenarios. I also learned how to approach job applications strategically instead of applying randomly and without direction.</div><div class="testi-author">Sri Harsha · Hyderabad, India 🇮🇳</div></div><div class="testi-card"><div>Before joining, I struggled to understand how analytics works in real jobs. The mentorship focused on practical learning and project building, which made a huge difference. Resume reviews helped me improve my profile, and interview preparation gave me confidence. I also learned about networking and referrals, which helped me find better and more relevant job opportunities to pursue.</div><div class="testi-author">Himali Thakkar · Ahmedabad, India 🇮🇳</div></div><div class="testi-card"><div>The structured approach helped me focus on the right skills. I worked on projects aligned with industry expectations, making them useful for interviews. Resume feedback improved my shortlisting chances significantly. Mock interviews gave me clarity on presenting my answers confidently. The mentorship also helped me stay consistent and motivated throughout, which was key to my overall improvement.</div><div class="testi-author">Narendra Kotta · Vizag, India 🇮🇳</div></div><div class="testi-card"><div>This mentorship helped me understand analytics from a practical perspective. I improved my technical skills while working on real-world projects. Resume guidance helped me present my work effectively to recruiters. Interview preparation sessions were very helpful in building confidence. I also learned how to apply strategically and connect with recruiters using referrals and outreach strategies.</div><div class="testi-author">Gitesh Wadhwa · Delhi, India 🇮🇳</div></div><div class="testi-card"><div>The sessions were very structured and easy to follow throughout the program. I worked on multiple projects applying concepts in real scenarios. Resume reviews helped me improve my profile significantly. Mock interviews gave me confidence and helped me refine my answers. I also learned how to approach job applications and networking more effectively, improving my overall preparation strategy.</div><div class="testi-author">Sneha Nerkar · Nagpur, India 🇮🇳</div></div><div class="testi-card"><div>The mentorship helped me progress faster than I expected. The structured roadmap ensured I focused on the right topics without wasting time. I worked on meaningful projects that strengthened my understanding. Resume guidance improved my profile. Interview preparation sessions gave me confidence. I also learned about referrals and outreach strategies that improved my job search success.</div><div class="testi-author">Bibhav Pal · Guwahati, India 🇮🇳</div></div><div class="testi-card"><div>The guidance helped me build strong fundamentals in analytics through structured sessions. I worked on projects aligned with real-world scenarios, improving problem-solving skills. Resume feedback improved my profile significantly. Mock interviews helped me gain confidence and clarity. I also learned how to approach job applications more effectively using referrals and outreach, which expanded my opportunities.</div><div class="testi-author">Hariharan M · Chennai, India 🇮🇳</div></div><div class="testi-card"><div>The mentorship provided a clear direction and helped me stay consistent throughout my preparation. I improved technical skills through hands-on projects and regular practice. Resume guidance helped me present my work better to recruiters. Interview preparation sessions were very helpful and practical. I also learned how to approach networking and referrals to expand my job search opportunities.</div><div class="testi-author">Soumya Rajashekar · Bengaluru, India 🇮🇳</div></div><div class="testi-card"><div>The sessions helped me understand how to apply analytics concepts in real-world scenarios. I worked on projects that strengthened my skills and improved problem-solving. Resume feedback helped me improve my profile significantly. Interview preparation sessions gave me confidence and clarity. The structured approach made learning easier and helped me stay consistent throughout my preparation.</div><div class="testi-author">Debapriyo Mukherjee · Kolkata, India 🇮🇳</div></div><div class="testi-card"><div>I gained clarity on what skills are required for analytics roles through this mentorship. The program helped me build strong projects and improve my resume significantly. Mock interviews helped me gain confidence and refine communication. I also learned how to approach job applications strategically using referrals and outreach. The structured guidance made a big difference in my overall readiness.</div><div class="testi-author">Aditya Raj · Patna, India 🇮🇳</div></div><div class="testi-card"><div>The structured learning approach helped me stay focused and avoid distractions throughout. I worked on meaningful projects and improved my technical skills consistently. Resume feedback helped me present my work effectively to recruiters. Interview preparation sessions were very useful in building confidence. The mentorship gave me a clear direction and kept me accountable during my preparation.</div><div class="testi-author">Vishal Taliyan · Ghaziabad, India 🇮🇳</div></div><div class="testi-card"><div>The mentorship helped me rebuild confidence and improve my skills step by step. I worked on projects that strengthened my understanding of analytics concepts. Resume guidance helped me improve my profile and present my experience more effectively. Interview preparation sessions were very helpful in building confidence. I now feel more ready and prepared to pursue analytics opportunities.</div><div class="testi-author">Geetha · Hyderabad, India 🇮🇳</div></div><div class="testi-card"><div>The sessions were very practical and focused on real-world applications throughout the program. I worked on projects that helped me understand analytics concepts better. Resume feedback improved my profile significantly. Interview preparation sessions gave me confidence and clarity. The structured approach kept me on track and motivated. I now feel more prepared to pursue analytics opportunities.</div><div class="testi-author">Jaanvi · Noida, India 🇮🇳</div></div><div class="testi-card"><div>The mentorship helped me stay consistent and focused throughout my preparation journey. I improved technical skills through guided projects and regular practice. Resume guidance helped me improve my profile and highlight relevant strengths. Interview preparation sessions were very helpful in building confidence. I now feel more prepared and capable of pursuing analytics roles with clarity and direction.</div><div class="testi-author">Raksha G · Bengaluru, India 🇮🇳</div></div><div class="testi-card"><div>The structured plan helped me improve my skills gradually and consistently. I worked on projects that strengthened my understanding of analytics. Resume feedback improved my profile and increased shortlisting chances. Interview preparation sessions helped me gain confidence and refine my answers. The mentorship provided clear direction and kept me motivated throughout my preparation journey.</div><div class="testi-author">Swati Jadhav · Pune, India 🇮🇳</div></div><div class="testi-card"><div>The mentorship helped me gain clarity and confidence throughout my preparation. I worked on projects aligned with industry expectations, making learning practical and focused. Resume guidance helped me improve my profile significantly. Interview preparation sessions were very helpful in building confidence and clarity. The structured approach kept me on track and motivated throughout the entire program.</div><div class="testi-author">Jagadeep Mudiraj · Hyderabad, India 🇮🇳</div></div><div class="testi-card"><div>The sessions helped me identify my weak areas and work on improving them systematically. I worked on projects that strengthened my analytics skills and problem-solving ability. Resume feedback improved my profile significantly. Interview preparation sessions gave me confidence and clarity. The structured mentorship kept me motivated and helped me approach my preparation in a more focused way.</div><div class="testi-author">Vidya Rai · Patna, India 🇮🇳</div></div><div class="testi-card"><div>The mentorship helped me stay consistent and focused throughout the entire program. I improved my technical skills through hands-on projects and regular practice. Resume guidance helped me improve my profile effectively. Interview preparation sessions were very helpful in building confidence and refining my answers. I now feel more prepared and capable of pursuing analytics opportunities with clarity.</div><div class="testi-author">Melany Simon · Toronto, Canada 🇨🇦</div></div><div class="testi-card"><div>The structured learning approach helped me improve my skills gradually and consistently. I worked on projects that strengthened my understanding of analytics concepts. Resume feedback improved my profile and increased shortlisting chances. Interview preparation sessions gave me confidence and clarity. The mentorship kept me accountable and motivated throughout, helping me approach my preparation more effectively.</div><div class="testi-author">Md Aminuddin · Hyderabad, India 🇮🇳</div></div><div class="testi-card"><div>The mentorship helped me gain clarity and confidence in my analytics preparation. I worked on projects aligned with industry expectations, making learning very practical. Resume guidance helped me improve my profile significantly. Interview preparation sessions were very helpful in building confidence. The structured approach kept me focused and motivated throughout the entire program.</div><div class="testi-author">Mohammad Asif · Bangalore, India 🇮🇳</div></div><div class="testi-card"><div>The sessions were practical and focused on real-world analytics applications. I worked on projects that strengthened my skills and improved problem-solving ability. Resume feedback improved my profile significantly. Interview preparation sessions gave me confidence and helped me refine my answers. The structured mentorship kept me motivated and helped me approach preparation in a focused and effective way.</div><div class="testi-author">Hari Mohan Sharma · Ahmedabad, India 🇮🇳</div></div><div class="testi-card"><div>The mentorship helped me stay consistent and focused throughout my preparation journey. I improved my technical skills through guided projects and regular practice. Resume guidance helped me improve my profile significantly. Interview preparation sessions were very helpful in building confidence and clarity. The structured approach kept me accountable and motivated toward achieving my analytics career goals.</div><div class="testi-author">Aditi Gupta · Delhi, India 🇮🇳</div></div><div class="testi-card"><div>The structured approach helped me improve my skills gradually and consistently. I worked on projects that strengthened my understanding of analytics concepts. Resume feedback improved my profile and increased shortlisting chances. Interview preparation sessions helped me gain confidence and refine communication. The mentorship provided clear direction and kept me motivated throughout my entire preparation journey.</div><div class="testi-author">Apurva Radke · Nagpur, India 🇮🇳</div></div><div class="testi-card"><div>The mentorship helped me gain clarity and confidence in my analytics career preparation. I worked on projects aligned with industry expectations, making learning practical and focused. Resume guidance helped me improve my profile significantly. Interview preparation sessions were very helpful in building confidence. The structured approach kept me on track and motivated throughout the program.</div><div class="testi-author">Arbaz Khan · Mumbai, India 🇮🇳</div></div><div class="testi-card"><div>The sessions were practical and focused on real-world analytics applications throughout. I worked on projects that strengthened my skills and improved problem-solving. Resume feedback improved my profile significantly. Interview preparation sessions gave me confidence and clarity. The structured mentorship kept me focused and motivated throughout, helping me approach my preparation in a more effective way.</div><div class="testi-author">Onish Dbritto · Kolkata, India 🇮🇳</div></div><div class="testi-card"><div>The mentorship helped me stay consistent and focused throughout my preparation. I improved technical skills through hands-on projects and regular feedback. Resume guidance helped me improve my profile effectively. Interview preparation sessions were very helpful in building confidence. The structured approach kept me accountable and motivated toward my goal of transitioning into an analytics role.</div><div class="testi-author">Abdul Muqtadir · Hyderabad, India 🇮🇳</div></div><div class="testi-card"><div>The structured approach helped me improve my skills gradually through this mentorship program. I worked on projects that strengthened my understanding of analytics. Resume feedback improved my profile and increased shortlisting chances. Interview preparation sessions helped me gain confidence and communicate better. The mentorship provided clear direction and kept me motivated throughout my entire journey.</div><div class="testi-author">Spoorthi Sakalabhaktula · Bengaluru, India 🇮🇳</div></div><div class="testi-card"><div>Coming from a non-tech background, I found analytics overwhelming at first. The mentorship broke everything into a simple, structured plan. I started with Excel and SQL, then moved into Python and visualization tools. Guided projects helped me explain my work confidently in interviews. Resume reviews improved my profile greatly. I also learned to apply strategically, which improved my response rate.</div><div class="testi-author">Shreya Pandey · Delhi, India 🇮🇳</div></div><div class="testi-card"><div>As a fresher, I had no idea how to build a strong profile. The mentorship helped me focus on the right skills and projects. I worked on real datasets, making learning practical. Resume feedback highlighted my strengths better. Interview preparation was structured and realistic, boosting confidence. I also learned how to reach out for referrals and apply strategically, giving me a clear advantage.</div><div class="testi-author">Navya Manohar · Bengaluru, India 🇮🇳</div></div><div class="testi-card"><div>I had been learning analytics on my own but wasn't seeing progress. The structured roadmap completely changed that. Each week had clear goals, and regular feedback kept me consistent. I built multiple projects I could showcase confidently. My resume improved through several revisions. Interview prep sessions helped refine my answers. I also gained clarity on how to approach applications and networking.</div><div class="testi-author">Kush Arora · Noida, India 🇮🇳</div></div><div class="testi-card"><div>What stood out was the focus on real-world application. Instead of just learning concepts, I worked on projects that solved practical problems. This made explaining my work during interviews much easier. Resume reviews were detailed and improved shortlisting chances. Mock interviews gave me confidence and clarity. I also learned how to approach job applications more strategically and effectively.</div><div class="testi-author">Mehwish Khan · Hyderabad, India 🇮🇳</div></div><div class="testi-card"><div>After multiple failed interviews, I realized I needed structured guidance. The mentorship helped me identify mistakes and fix them step by step. I refined my projects and improved my resume significantly. Mock interviews were extremely helpful in understanding expectations. I also learned how to communicate my answers better. This significantly improved my confidence and overall interview performance.</div><div class="testi-author">Sarthak Jaiswal · Lucknow, India 🇮🇳</div></div><div class="testi-card"><div>The mentorship helped me move from theory to practical understanding. I worked on projects involving real datasets, which improved my problem-solving skills. Resume feedback helped me present my work effectively to recruiters. Interview preparation sessions gave me clarity on what companies expect. I also learned how to apply strategically using referrals and outreach. The guidance made a big difference.</div><div class="testi-author">Anshika · Barnala, India 🇮🇳</div></div><div class="testi-card"><div>I was struggling with consistency before joining this mentorship program. The structured weekly plan helped me stay focused and disciplined. I improved SQL and Python skills through hands-on practice and guided projects. Resume reviews helped me improve my profile. Mock interviews helped me gain confidence. The mentorship also guided me on job applications and networking strategies effectively.</div><div class="testi-author">Rushikesh Dongre · Mumbai, India 🇮🇳</div></div><div class="testi-card"><div>The biggest benefit was clarity. I stopped wasting time on random topics and focused on what actually matters for analytics roles. Projects were aligned with industry expectations, which helped me during interviews. Resume feedback improved my shortlisting chances. Interview preparation sessions helped me gain confidence and structure my answers better. I now feel more prepared and focused.</div><div class="testi-author">Pragati Jain · Jaipur, India 🇮🇳</div></div><div class="testi-card"><div>The mentorship helped me build a strong foundation in analytics through structured sessions. I worked on projects that improved my understanding of real-world data problems. Resume guidance helped me improve my profile significantly. Interview preparation sessions were very helpful in building confidence. I now feel ready and capable to pursue analytics opportunities with clarity and direction.</div><div class="testi-author">Kavya Cheemakurthi · Vizag, India 🇮🇳</div></div><div class="testi-card"><div>I liked how the mentorship focused on both technical and career aspects together. I improved my skills while also working on resume and interview preparation. The structured approach made learning easier and more purposeful. Regular feedback helped me stay on track consistently. I also learned how to approach job applications more effectively using referrals and outreach strategies.</div><div class="testi-author">Manav Desai · Ahmedabad, India 🇮🇳</div></div><div class="testi-card"><div>Coming from a different domain, I found it difficult to transition into analytics. The mentorship helped me bridge that gap effectively. I worked on projects that improved my understanding of analytics concepts. Resume guidance helped me present my transferable skills more effectively. Interview preparation sessions helped me gain confidence, clarity, and the ability to communicate my experience better.</div><div class="testi-author">Shaima Siddiqua · Hyderabad, India 🇮🇳</div></div><div class="testi-card"><div>The structured roadmap helped me stay focused and avoid distractions throughout my preparation. I worked on meaningful projects that strengthened my analytics skills. Resume feedback helped me improve my profile significantly. Interview preparation sessions gave me confidence. I also learned how to approach networking and referrals to improve my chances of getting noticed by the right opportunities.</div><div class="testi-author">Aliya · Mumbai, India 🇮🇳</div></div><div class="testi-card"><div>The mentorship helped me understand analytics deeply and practically. Instead of memorizing concepts, I focused on applying them through hands-on projects. The projects were very practical and useful for interviews. Resume reviews helped me improve my profile. Interview preparation sessions gave me confidence to perform better and communicate my skills clearly during job interviews.</div><div class="testi-author">Saleem Ahmed Syed · Chennai, India 🇮🇳</div></div><div class="testi-card"><div>I gained a lot of clarity through this mentorship program. The structured approach helped me improve my skills step by step and stay focused. I worked on projects that strengthened my understanding of analytics. Resume guidance helped me improve my profile significantly. Interview preparation sessions were very helpful in building confidence and preparing me for real job interviews.</div><div class="testi-author">Reena · Delhi, India 🇮🇳</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section dark-section" id="my-journey">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">The person behind the programme</div>
+      <h2>My Journey <span class="gradient">| 2008–2026</span></h2>
+      <p>From a delivery executive in Kanpur to working in analytics, teaching and mentoring learners around the world.</p>
+    </div>
+    <div class="timeline"><article class="timeline-item"><div class="timeline-year">2008</div><div class="timeline-content"><h3>The beginning</h3><p>Started working as a Delivery Executive at DTDC in Kanpur, a role I continued for around four years.</p></div></article>
+<article class="timeline-item"><div class="timeline-year">2013</div><div class="timeline-content"><h3>A turning point</h3><p>Cracked the IIT entrance examination and secured admission to IIT (BHU), Varanasi.</p></div></article>
+<article class="timeline-item"><div class="timeline-year">2018</div><div class="timeline-content"><h3>From campus to corporate</h3><p>Graduated with a five-year Dual Degree (B.Tech + M.Tech) from IIT (BHU). Joined Axtria as a Data Analyst and began my corporate analytics career.</p></div></article>
+<article class="timeline-item"><div class="timeline-year">2022</div><div class="timeline-content"><h3>Product analytics</h3><p>Joined OLX as a Senior Product Analyst, expanding my experience in product and business analytics.</p></div></article>
+<article class="timeline-item"><div class="timeline-year">2023</div><div class="timeline-content"><h3>A setback, then a comeback</h3><p>Faced a layoff at OLX and bounced back by joining Target.</p></div></article>
+<article class="timeline-item"><div class="timeline-year">2024</div><div class="timeline-content"><h3>Sharing the learning</h3><p>Started my data analytics content-creation journey and built a community of 230K+ followers. Invited as a TEDx Speaker, recognised in International 30 Under 30 by GGI, and received the Topmate Data Creator Award. Ranked #2 among the most-booked creators in Topmate history and recognised among its Top 0.1% Global Mentors.</p></div></article>
+<article class="timeline-item"><div class="timeline-year">2024–2026</div><div class="timeline-content"><h3>Mentoring across borders</h3><p>Conducted 3,000+ one-on-one mentorship sessions and helped 441+ professionals secure jobs across 12+ countries through individual mentorship.</p></div></article>
+<article class="timeline-item"><div class="timeline-year">2026</div><div class="timeline-content"><h3>The journey continues</h3><p>Recognised as a Top Global Data Analytics Mentor by Feedspot, invited as a guest speaker at 10+ institutions including NIT Rourkela, GGSIPU and Thapar Institute, and continued my journey in analytics leadership.</p></div></article></div>
+  </div>
+</section>
+    <section class="section dark-section" id="faq">
+      <div class="container"><div class="section-head"><div class="eyebrow">FAQs</div><h2>Before you <span class="gradient">join.</span></h2></div>
+        <div class="faq">
+          <details><summary>Who is this bootcamp for?</summary><p>Students, fresh graduates, beginners, career switchers and working professionals who want to build or strengthen practical data analytics skills.</p></details>
+          <details><summary>Do I need prior coding experience?</summary><p>No prior professional coding experience is required. The curriculum starts with foundations and builds progressively. You should be comfortable using a computer and ready to practise between sessions.</p></details>
+          <details><summary>When does the bootcamp start?</summary><p>The bootcamp launches on 09 January 2027.</p></details>
+          <details><summary>What is the program fee?</summary><p>The program fee is ₹25,000.</p></details>
+          <details><summary>How long is the bootcamp?</summary><p>12 weeks (3 months), with 24 live sessions: 2 sessions per week, 3 hours per session, for 72 hours of instructor-led learning.</p></details>
+          <details><summary>How is AI covered?</summary><p>AI is integrated across Excel, SQL, Python, statistics and Power BI workflows. You will practise using AI to assist with formulas, queries, code and communication, while checking its outputs critically.</p></details>
+          <details><summary>Will I get access to session recordings?</summary><p>Yes. Recordings will be available to enrolled participants. The access duration and instructions will be shared in the brochure.</p></details>
+          <details><summary>What happens if I miss a live session?</summary><p>Session recordings will be available to enrolled participants, so you can catch up on a missed class. The access duration and instructions will be shared in the brochure.</p></details>
+          <details><summary>Will recordings be available, and for how long?</summary><p>Yes. Session recordings will be available to enrolled participants. The access duration and instructions will be shared in the brochure.</p></details>
+          <details><summary>Will I get access to assignments and datasets?</summary><p>Yes. The bootcamp includes guided assignments, practical exercises and hands-on projects. Relevant practice datasets will be shared as part of the learning activities.</p></details>
+          <details><summary>Do I need a laptop? What are the system requirements?</summary><p>Yes. You should have access to a laptop or desktop computer and a stable internet connection for live sessions and hands-on practice. Software setup instructions will be shared before the bootcamp.</p></details>
+          <details><summary>Is there any doubt-clearing support?</summary><p>You can ask questions and clarify concepts during the live sessions. Further instructions for participant support will be shared with enrolled learners.</p></details>
+          <details><summary>Is the fee refundable?</summary><p>Please review the refund and cancellation terms shared during enrolment before making the payment. Contact the team if you need clarification about the policy.</p></details>
+          <details><summary>Is placement assistance provided?</summary><p>The bootcamp includes career-readiness training covering resume building, LinkedIn optimisation, job applications, interview preparation and mock interviews. This is career-readiness support, not a placement guarantee. The video, WhatsApp and written testimonials on this page relate to previous one-on-one mentorship, not graduates of this bootcamp.</p></details>
+          <details><summary>Will I receive a certificate?</summary><p>Yes. Participants who successfully complete the bootcamp will receive a certificate of completion from Khan Analytics.</p></details>
+          <details><summary>Which tools and technologies will I learn?</summary><p>You will work with key data analytics tools and technologies, including Excel, SQL, Python, Pandas and Power BI. The curriculum also introduces AI, machine learning fundamentals and cloud platforms.</p></details>
+          <details><summary>Will this bootcamp help me build a project portfolio?</summary><p>Yes. The roadmap includes two dedicated project weeks where you will apply concepts from the bootcamp to practical, hands-on work that you can discuss in interviews.</p></details>
+          <details><summary>Are the sessions live or pre-recorded?</summary><p>The programme includes 24 live instructor-led sessions. Session recordings will also be made available to enrolled participants.</p></details>
+          <details><summary>How many sessions will happen each week?</summary><p>There will be two live sessions per week, with each session lasting three hours.</p></details>
+          <details><summary>How much time should I spend practising outside class?</summary><p>Regular practice is important to get the most out of the bootcamp. Plan time between sessions to revise concepts, complete exercises and work on projects. The exact workload may vary by topic.</p></details>
+          <details><summary>Will the bootcamp cover interview preparation?</summary><p>Yes. The final three weeks focus on career readiness, including resume building, LinkedIn optimisation, job applications, interview preparation, case studies and mock interviews.</p></details>
+          <details><summary>Will this bootcamp be useful for working professionals?</summary><p>Yes. The curriculum is designed for learners at different stages, including working professionals who want to strengthen their analytics skills or prepare for a transition into data-focused roles.</p></details>
+          <details><summary>Do I need to install any software before the bootcamp?</summary><p>You will need a laptop or desktop for practical exercises. The required tools and setup instructions will be shared before the relevant sessions.</p></details>
+          <details><summary>What if I am a complete beginner in data analytics?</summary><p>The bootcamp begins with foundations and progresses through core tools and concepts. Consistent attendance, practice and willingness to learn will help you keep up with the programme.</p></details>
+          
+
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-panel">
+          <div class="eyebrow">Have questions?</div>
+          <h2>Talk to us before <span class="gradient">you enrol.</span></h2>
+          <p>Ask about the curriculum, schedule, eligibility, payment process or learner support. Please review the programme terms and refund/cancellation policy before making a payment.</p>
+          <div class="contact-actions">
+            <a class="btn btn-accent" id="whatsappLink" href="https://wa.me/919984477675" target="_blank" rel="noopener">WhatsApp: 9984477675</a>
+            <a class="btn btn-outline" id="emailLink" href="mailto:mk.da702@gmail.com">Email: mk.da702@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer><div class="container footer-inner"><span>© 2026 Khan Analytics. All rights reserved.</span></div></footer>
+  <div class="sticky-enrol"><a class="btn btn-accent" id="stickyEnrollLink" href="#contact">Enroll now</a></div>
+
+  <script>
+    /*
+      COMPLETE THESE FOUR SETTINGS BEFORE PUBLISHING:
+      1) paymentUrl: your live Razorpay payment link
+      2) brochureUrl: public URL of the PDF brochure
+      3) whatsappUrl: your WhatsApp click-to-chat URL (https://wa.me/91...)
+      4) emailAddress: the support email address
+    */
+    const BOOTCAMP_CONFIG = {
+      enrollmentUrl: "https://drive.google.com/file/d/1ROoLCkGlhvKDR5RYYzj1e7NHYq8Tc9P6/view?usp=sharing",
+      paymentUrl: "https://razorpay.com/payment-link/plink_U4uldM4MV3VDyB",
+      brochureUrl: "",
+      whatsappUrl: "https://wa.me/919984477675",
+      emailAddress: "mk.da702@gmail.com"
+    };
+
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    if (menuToggle && navLinks) {
+      menuToggle.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+        menuToggle.textContent = isOpen ? '×' : '☰';
+      });
+      navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open navigation');
+        menuToggle.textContent = '☰';
+      }));
+    }
+
+    document.querySelectorAll('[data-scroll]').forEach(button => {
+      button.addEventListener('click', () => {
+        const target = document.getElementById(button.dataset.target);
+        if (target) target.scrollBy({left: Number(button.dataset.scroll) * 340, behavior: 'smooth'});
+      });
+    });
+
+    function configureLink(id, url, fallbackText) {
+      const element = document.getElementById(id);
+      if (!element) return;
+      if (url) {
+        element.href = url;
+        if (id === 'brochureLink') element.setAttribute('download', '');
+        if (url.startsWith('http')) {
+          element.target = '_blank';
+          element.rel = 'noopener noreferrer';
+        }
+      } else {
+        element.href = '#contact';
+        element.addEventListener('click', event => {
+          event.preventDefault();
+          document.getElementById('contact')?.scrollIntoView({behavior:'smooth'});
+          alert(fallbackText);
+        });
+      }
+    }
+
+    configureLink('enrollLink', BOOTCAMP_CONFIG.paymentUrl, 'The payment link is being updated. Please use the contact section to enquire.');
+    configureLink('stickyEnrollLink', BOOTCAMP_CONFIG.paymentUrl, 'The payment link is being updated. Please use the contact section to enquire.');
+    configureLink('brochureLink', BOOTCAMP_CONFIG.enrollmentUrl, 'The download link is being updated. Please contact the programme team for the latest brochure.');
+    configureLink('whatsappLink', BOOTCAMP_CONFIG.whatsappUrl, 'WhatsApp contact details are being updated. Please use the email contact once it is configured.');
+    if (BOOTCAMP_CONFIG.emailAddress) {
+      const email = document.getElementById('emailLink');
+      email.href = 'mailto:' + BOOTCAMP_CONFIG.emailAddress;
+      email.textContent = 'Email us';
+    } else {
+      const email = document.getElementById('emailLink');
+      email.addEventListener('click', event => {
+        event.preventDefault();
+        alert('Please add the support email address in BOOTCAMP_CONFIG before publishing.');
+      });
+    }
+  </script>
+</body>
+</html>
